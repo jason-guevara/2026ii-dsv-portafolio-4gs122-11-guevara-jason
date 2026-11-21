@@ -1,39 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <meta charset="utf-8">
-    <!-- file: docs/index.html -->
-    <!--
-      PÁGINA PERSONAL — portada del portafolio
-      ──────────────────────────────────────────────────────────────
-      Si ya hiciste tu perfil en el Laboratorio 1, trae aquí su
-      contenido. Las rutas de esta página ya están ajustadas al
-      portafolio; no copies las del laboratorio, que usaban ../../
-
-      Qué editar:
-        • El <title>, el <link> a tu hoja de estilos y la descripción.
-        • Nombre, tagline y todos los marcadores con la forma {{TEXTO}}.
-        • Las cuatro rutas de la fotografía (src y srcset).
-      Qué NO cambiar:
-        • Estructura (header / aside / main / footer).
-        • El enlace "Mis entregas" (./modulos/index.html).
-        • Rutas a los logos institucionales (./assets/img/).
-
-      Nombres de archivo, si te llamas Juan Pérez:
-        assets/css/about-perez-juan.css
-        assets/img/foto-perez-juan-{160,320,480,640}.webp
-      Borra este comentario cuando termines.
-    -->
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Nombre Apellidos — Perfil</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jason Guevara — Perfil</title>
 
     <!-- CSS específico de esta página -->
-    <link rel="stylesheet" href="./assets/css/about-apellidos-nombre.css">
+    <link rel="stylesheet" href="./assets/css/about-guevara-jason.css" />
 
     <!-- Descripción breve (práctica de metadatos/SEO) -->
     <meta
       name="description"
-      content="Perfil de estudiante — Licenciatura en Desarrollo y Gestión de Software (UTP FISC Veraguas)">
+      content="Perfil de estudiante — Licenciatura en Desarrollo y Gestión de Software (UTP FISC Veraguas)"
+    />
   </head>
   <body>
     <!-- Contenedor principal (layout en Grid definido en el CSS) -->
@@ -51,8 +30,8 @@
           </div>
 
           <!-- EDITA: nombre y tagline -->
-          <h1 class="nombre">Nombre Apellidos</h1>
-          <p class="tagline">Estudiante de Desarrollo de Software · {{GRUPO}}-{{NN}}</p>
+          <h1 class="nombre">Jason Guevara</h1>
+          <p class="tagline">Futuro desarrollador de software con interés en el desarrollo web y bases de datos.</p>
         </div>
 
         <!-- Logos institucionales (no cambiar rutas) -->
@@ -60,11 +39,13 @@
           <img
             class="logo"
             src="./assets/img/logo-utp.svg"
-            alt="Logo UTP">
+            alt="Logo UTP"
+          />
           <img
             class="logo"
             src="./assets/img/logo-fisc.svg"
-            alt="Logo FISC">
+            alt="Logo FISC"
+          />
         </div>
       </header>
 
@@ -72,19 +53,20 @@
       <aside class="sidebar">
         <figure class="perfil">
           <img
-            src="./assets/img/foto-apellidos-nombre-480.webp"
+            src="./assets/img/foto-guevara-jason-480.webp"
             srcset="
-              ./assets/img/foto-apellidos-nombre-160.webp 160w,
-              ./assets/img/foto-apellidos-nombre-320.webp 320w,
-              ./assets/img/foto-apellidos-nombre-480.webp 480w,
-              ./assets/img/foto-apellidos-nombre-640.webp 640w
+              ./assets/img/foto-guevara-jason-160.webp 160w,
+              ./assets/img/foto-guevara-jason-320.webp 320w,
+              ./assets/img/foto-guevara-jason-480.webp 480w,
+              ./assets/img/foto-guevara-jason-640.webp 640w
             "
             sizes="(max-width: 700px) 128px, 160px"
-            alt="Nombre Apellidos, estudiante de LDGS UTP FISC Veraguas"
+            alt="Jason Guevara, estudiante de LDGS UTP FISC Veraguas"
             width="160"
             height="160"
             loading="lazy"
-            decoding="async">
+            decoding="async"
+          />
           <figcaption>
             Licenciatura en Desarrollo y Gestión de Software
           </figcaption>
@@ -94,16 +76,13 @@
           <h2>Contacto</h2>
           <ul class="lista-contacto">
             <li>
-              <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+              <a href="mailto:jason.guevara@utp.ac.pa">jason.guevara@utp.ac.pa</a>
             </li>
             <li>
-              <a target="_blank" rel="noopener noreferrer" href="{{LINKEDIN}}">LinkedIn</a>
+              <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/jason-guevara-744788286/">LinkedIn</a>
             </li>
             <li>
-              <a target="_blank" rel="noopener noreferrer" href="{{GITHUB}}">GitHub</a>
-            </li>
-            <li>
-              <a href="./modulos/index.html">Mis entregas del curso</a>
+              <a target="_blank" rel="noopener" href="https://github.com/jason-guevara">GitHub</a>
             </li>
           </ul>
         </section>
@@ -115,9 +94,10 @@
           <h3>Lenguajes</h3>
           <div class="chips">
             <span class="chip">Java</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">Python</span>
             <span class="chip">SQL</span>
+            <span class="chip">C# C charp</span>
+            <span class="chip">C++</span>
+            <span class="chip">My SQL</span>
           </div>
 
           <h3>Frameworks & Librerías</h3>
@@ -131,13 +111,13 @@
           <div class="chips">
             <span class="chip">MySQL</span>
             <span class="chip">PostgreSQL</span>
+            <span class="chip">Maria DB</span>
+            <span class="chip">Mongo DB</span>
           </div>
 
           <h3>Herramientas</h3>
           <div class="chips">
             <span class="chip">Git</span>
-            <span class="chip">Docker</span>
-            <span class="chip">Postman</span>
             <span class="chip">Figma</span>
           </div>
 
@@ -153,7 +133,10 @@
       <main class="contenido">
         <section class="resumen card">
           <h2>Acerca de mí</h2>
-          <p>{{RESUMEN_BREVE_ELEVATOR_PITCH}}</p>
+          <p>Bachiller en Tecnología y estudiante universitario de Desarrollo de Software. Soy una persona dinámica,
+            responsable y con gran capacidad para el trabajo en equipo y el aprendizaje rápido. Poseo habilidades para
+            la organización lógica, el manejo de inventarios y el uso eficiente de herramientas tecnológicas. Me distingo
+            por mi puntualidad, compromiso y una actitud proactiva orientada a mantener el orden y la eficiencia en el entorno laboral.</p>
         </section>
 
         <!-- Duplica <article.proyecto> por cada proyecto -->
@@ -162,15 +145,16 @@
           <div class="proyectos-flex">
             <article class="proyecto">
               <header class="proyecto-head">
-                <h3>{{NOMBRE_PROYECTO}}</h3>
+                <h3>Sistema CPEL</h3>
                 <div class="proyecto-links">
-                  <a target="_blank" rel="noopener noreferrer" href="{{URL_GITHUB}}">Código</a>
-                  <a target="_blank" rel="noopener noreferrer" href="{{URL_DEMO}}">Demo</a>
+                  <a target="_blank" rel="noopener" href="{{URL_GITHUB}}">Código</a>
+                  <a target="_blank" rel="noopener" href="{{URL_DEMO}}">Demo</a>
                 </div>
               </header>
-              <p>{{DESCRIPCION_PROYECTO}}</p>
-              <p class="rol"><strong>Rol:</strong> {{ROL}}</p>
-              <p class="tech"><strong>Tecnologías:</strong> {{TECNOLOGIAS}}</p>
+              <p>Aplicación de escritorio en Java (Swing) que gestiona préstamos, devoluciones, usuarios, equipos e insumos 
+                de laboratorio, delegando las reglas de negocio pesadas a triggers de MariaDB y limitando el código Java a INSERT/DELETE controlados.</p>
+              <p class="rol"><strong>Rol:</strong> Desarrollador Back-End</p>
+              <p class="tech"><strong>Tecnologías:</strong> Java, Maria DB,Xampp.</p>
             </article>
           </div>
         </section>
@@ -180,9 +164,13 @@
           <ul class="timeline">
             <li>
               <div class="item">
-                <h3>{{CARGO}} — {{ORGANIZACION}}</h3>
-                <span class="meta">{{FECHA}}</span>
-                <p>{{RESPONSABILIDADES_LOGROS}}</p>
+                <h3>Practicante — Departamento de Tecnología (TI)</h3>
+                <span class="meta">2023</span>
+                <h3>Respnsabilidades y logros</h3>
+                <p>• Brindar Soporte Técnico - Asistir a los usuarios en la configuración de equipos, instalación de aplicaciones 
+                  corporativas y gestión de accesos al sistema. </p>
+                <p>• Gestionar la Infraestructura - Colaborar en el mantenimiento preventivo de los equipos 
+                  informáticos, servidores locales y el inventario de activos tecnológicos de la empresa.</p>
               </div>
             </li>
           </ul>
@@ -193,24 +181,26 @@
           <ul class="listado-simple">
             <li>
               <strong>Licenciatura en Desarrollo y Gestión de Software</strong>
-              — UTP, Centro Regional de Veraguas ({{ANIO_INICIO}}–{{ANIO_FIN}})
+              — UTP, Centro Regional de Veraguas (2024–2028)
             </li>
           </ul>
         </section>
 
-        <section class="certificaciones card">
+       <!--<section class="certificaciones card">
           <h2>Certificaciones y Cursos</h2>
           <ul class="listado-simple">
             <li>{{CERTIFICACION_1}}</li>
             <li>{{CURSO_1}}</li>
           </ul>
-        </section>
+        </section> -->
 
         <section class="extra card">
           <h2>Logros · Artículos · Intereses</h2>
           <ul class="listado-simple">
-            <li>{{LOGRO_O_ARTICULO}}</li>
-          </ul>
+            <li>Logros académicos: Participación destacada en proyectos semestrales de desarrollo de software y gestión de tecnologías.</li>
+              <li>Experiencia práctica: Colaboración como practicante en el Departamento de Tecnología (TI), brindando soporte técnico y mantenimiento de infraestructura informática.</li>
+              <li>Intereses: Apasionado por el desarrollo web, la optimización de bases de datos y la constante actualización en nuevas tecnologías de programación.</li>
+            </ul>
         </section>
       </main>
 
