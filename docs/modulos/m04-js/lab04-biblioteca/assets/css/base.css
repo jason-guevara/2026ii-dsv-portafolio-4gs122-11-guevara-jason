@@ -1,0 +1,365 @@
+/* =====================================================================
+   base.css — Laboratorio 3 · Biblioteca Universitaria (integrante A)
+   Lo común a las tres páginas: variables, tipografía, cabecera, menú,
+   distribución general y pie. Se escribe con Mobile First: lo que está
+   fuera de @media es el diseño del teléfono.
+
+   1. Variables de diseño (modo claro y oscuro)
+   2. Fuente de los títulos (alojada en el sitio)
+   3. Base del documento
+   4. Enlace para saltar al contenido y foco visible
+   5. Cabecera
+   6. Menú del sitio
+   7. Distribución general con Grid
+   8. Contenido: secciones, listas, cita y lateral
+   9. Pie
+   10. Preferencias del usuario
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Variables de diseño
+      Toda la hoja usa estas variables: para cambiar un color basta con
+      cambiarlo aquí. Contrastes medidos sobre --fondo (WCAG AA ≥ 4.5:1):
+      --tinta 13.3:1 · --primario 7.6:1 · --texto-suave 5.9:1.
+   --------------------------------------------------------------------- */
+   /* ---------------------------------------------------------------------
+   1. Variables de diseño
+      Paleta: Verde Bosque Editorial & Ámbar.
+      Contrastes medidos sobre --fondo (WCAG AA ≥ 4.5:1):
+      --tinta 13.9:1 · --primario 7.2:1 · --texto-suave 6.8:1.
+   --------------------------------------------------------------------- */
+:root {
+  /* Colores - Modo claro */
+  --fondo: #F4F7F6;
+  --superficie: #FFFFFF;
+  --tinta: #132A2E;
+  --texto-suave: #47595E;
+  --primario: #0F5C5C;
+  --cabecera: #102A30;
+  --tinta-cabecera: #F4F7F6;
+  --acento: #E09F3E;
+  --error: #B42318;
+  --borde: #CBD5D8;
+  --fila: #EAF0F0;
+
+  /* Tipografía */
+  --fuente-cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-titulo: "Lora", Georgia, serif;
+
+  /* Escala de espaciado */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 1rem;
+  --e4: 1.5rem;
+  --e5: 2.5rem;
+
+  /* Radios y bordes */
+  --radio: 0.5rem;
+  --radio-suave: 0.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0F171A;
+    --superficie: #182429;
+    --tinta: #E6ECEE;
+    --texto-suave: #9FB0B5;
+    --primario: #5EEAD4;
+    --cabecera: #091114;
+    --tinta-cabecera: #E6ECEE;
+    --acento: #F4B956;
+    --error: #FF8A80;
+    --borde: #2B3C42;
+    --fila: #1E2D33;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   2. Fuente de los títulos
+      Alojada en assets/fonts/: la política de seguridad del sitio solo
+      admite recursos propios ('self'). Licencia SIL OFL en OFL.txt.
+   --------------------------------------------------------------------- */
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. Base del documento
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente-cuerpo);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 3vw + 1rem, 2.25rem);
+  margin-bottom: var(--e1);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2vw + 0.85rem, 1.75rem);
+  color: var(--primario);
+  border-bottom: 2px solid var(--primario);
+  padding-bottom: var(--e1);
+  margin-bottom: var(--e3);
+}
+
+a {
+  color: var(--primario);
+  text-underline-offset: 0.2em;
+}
+
+/* ---------------------------------------------------------------------
+   4. Enlace para saltar al contenido y foco visible
+   --------------------------------------------------------------------- */
+a[href="#contenido"] {
+  position: absolute;
+  left: -9999px;
+  top: var(--e2);
+  z-index: 100;
+  padding: var(--e2) var(--e3);
+  background-color: var(--acento);
+  color: var(--cabecera);
+  font-weight: 700;
+  border-radius: var(--radio-suave);
+  text-decoration: none;
+}
+
+a[href="#contenido"]:focus {
+  left: var(--e3);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+header :focus-visible,
+footer :focus-visible {
+  outline-color: var(--acento);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. Cabecera
+      Flexbox con wrap: en el teléfono, logotipo y título en una línea y
+      los datos del equipo debajo; en pantallas anchas, todo en fila.
+   --------------------------------------------------------------------- */
+header {
+  background-color: var(--cabecera);
+  color: var(--tinta-cabecera);
+  padding: var(--e4) var(--e3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+}
+
+header img {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+}
+
+header hgroup {
+  flex: 1 1 12rem;
+}
+
+header hgroup p {
+  margin: 0;
+  color: var(--acento);
+  font-weight: 600;
+}
+
+header > p {
+  margin: 0;
+  margin-left: auto;
+  padding: var(--e2) var(--e3);
+  border-left: 3px solid var(--acento);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------
+   6. Menú del sitio
+      Las opciones en fila con gap; la página actual se marca con
+      aria-current="page", que además la anuncia el lector de pantalla.
+   --------------------------------------------------------------------- */
+nav {
+  background-color: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+  padding: var(--e2) var(--e3);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 72rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--e2) var(--e3);
+  border-radius: var(--radio-suave);
+  border: 1px solid var(--borde);
+  background-color: var(--superficie);
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  border-color: var(--primario);
+}
+
+nav a[aria-current="page"] {
+  background-color: var(--primario);
+  border-color: var(--primario);
+  color: var(--superficie);
+}
+
+
+/* ---------------------------------------------------------------------
+   7. Distribución general con Grid
+      El main se centra con un ancho máximo (estrategia híbrida). En la
+      portada, que tiene <aside>, desde 64em el lateral va a la derecha.
+   --------------------------------------------------------------------- */
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--e4) var(--e3);
+}
+
+@media (width >= 64em) {
+  main:has(> aside) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    column-gap: var(--e4);
+    align-items: start;
+  }
+
+  main > aside {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: var(--e3);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   8. Contenido: secciones, listas, cita y lateral
+   --------------------------------------------------------------------- */
+main section {
+  margin-bottom: var(--e5);
+}
+
+main p,
+main li,
+blockquote {
+  max-width: 65ch;
+}
+
+dfn {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--primario);
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+blockquote {
+  margin: var(--e3) 0;
+  padding: var(--e3) var(--e4);
+  background-color: var(--superficie);
+  border-left: 4px solid var(--primario);
+  border-radius: 0 var(--radio) var(--radio) 0;
+}
+
+blockquote p {
+  margin-top: 0;
+}
+
+blockquote footer {
+  background-color: transparent;
+  color: var(--texto-suave);
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+main > aside {
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--acento);
+  border-radius: var(--radio);
+  padding: var(--e3);
+  margin-bottom: var(--e4);
+}
+
+main > aside h2 {
+  font-size: 1.2rem;
+  border-bottom: none;
+  margin-bottom: var(--e2);
+}
+
+/* ---------------------------------------------------------------------
+   9. Pie
+   --------------------------------------------------------------------- */
+body > footer {
+  background-color: var(--cabecera);
+  color: var(--tinta-cabecera);
+  padding: var(--e4) var(--e3);
+  margin-top: var(--e5);
+  font-size: 0.9rem;
+}
+
+body > footer p {
+  max-width: 72rem;
+  margin: 0 auto var(--e2);
+}
+
+body > footer a {
+  color: var(--acento);
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* ---------------------------------------------------------------------
+   10. Preferencias del usuario
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

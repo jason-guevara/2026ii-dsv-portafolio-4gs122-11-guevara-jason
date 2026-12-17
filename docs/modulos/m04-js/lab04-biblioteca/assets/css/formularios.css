@@ -1,0 +1,217 @@
+/* =====================================================================
+   formularios.css — Laboratorio 3 · Biblioteca Universitaria (integrante C)
+   El formulario de prestamo.html. Mobile First: en el teléfono cada
+   etiqueta va encima de su campo; desde 48em, en dos columnas con Grid.
+
+   1. Grupos de campos (fieldset y legend)
+   2. Campos de texto, fecha y área de texto
+   3. Dos columnas desde 48em
+   4. Grupo de ejemplares: botones de opción y e.1 deshabilitado
+   5. Casillas de las condiciones
+   6. Estados: inválido tras interactuar
+   7. Botones
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Grupos de campos
+      Cada fieldset es una tarjeta y una cuadrícula de una columna; gap
+      separa los controles sin márgenes en cada uno.
+   --------------------------------------------------------------------- */
+form {
+   display: grid;
+   gap: var(--e4);
+}
+
+form>fieldset {
+   background-color: var(--superficie);
+   border: 1px solid var(--borde);
+   border-radius: var(--radio);
+   padding: var(--e3);
+   margin: 0;
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: var(--e3);
+}
+
+form legend {
+   font-family: var(--fuente-titulo);
+   font-weight: 700;
+   font-size: 1.15rem;
+   padding-inline: var(--e2);
+   color: var(--tinta);
+}
+
+form>fieldset>div {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: var(--e1);
+}
+
+form p[id^="ayuda"] {
+   color: var(--texto-suave);
+   font-size: 0.9rem;
+   margin: 0;
+}
+
+/* ---------------------------------------------------------------------
+   2. Campos de texto, fecha y área de texto
+   --------------------------------------------------------------------- */
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form textarea {
+   width: 100%;
+   max-width: 34rem;
+   min-height: 44px;
+   padding: var(--e1) var(--e2);
+   font: inherit;
+   color: var(--tinta);
+   background-color: var(--fondo);
+   border: 1px solid var(--texto-suave);
+   /* Contraste >= 3:1 en claro y oscuro */
+   border-radius: var(--radio-suave);
+}
+
+/* ---------------------------------------------------------------------
+   3. Dos columnas desde 48em
+      Etiquetas en la primera columna; campos y ayudas en la segunda.
+      El grupo de ejemplares y las casillas ocupan la fila completa.
+   --------------------------------------------------------------------- */
+@media (width >=48em) {
+   form>fieldset>div:not(:has(input[type="checkbox"])) {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      column-gap: var(--e3);
+      align-items: baseline;
+   }
+
+   form>fieldset>div:not(:has(input[type="checkbox"]))>label {
+      grid-column: 1;
+   }
+
+   form>fieldset>div:not(:has(input[type="checkbox"]))>input,
+   form>fieldset>div:not(:has(input[type="checkbox"]))>textarea,
+   form>fieldset>div>p[id^="ayuda"] {
+      grid-column: 2;
+   }
+
+   form>fieldset>fieldset,
+   form>fieldset>div:has(input[type="checkbox"]) {
+      grid-column: 1 / -1;
+   }
+}
+
+/* ---------------------------------------------------------------------
+   4. Grupo de ejemplares
+      Grid de dos columnas (botón | etiqueta): en el teléfono, un
+      ejemplar por línea; desde 48em, los tres en fila. Así el botón
+      nunca se separa de su etiqueta. accent-color da el color del sitio
+      sin redibujar los controles. El e.1 deshabilitado se ve tachado y
+      su explicación (aria-describedby) sigue a la vista.
+   --------------------------------------------------------------------- */
+form fieldset fieldset {
+   border: 1px solid var(--borde);
+   border-radius: var(--radio-suave);
+   padding: var(--e3);
+   margin: 0;
+   display: grid;
+   grid-template-columns: auto 1fr;
+   gap: var(--e2);
+   align-items: center;
+}
+
+form fieldset fieldset>div {
+   display: contents;
+}
+
+form fieldset fieldset input[type="radio"] {
+   width: 1.5rem;
+   height: 1.5rem;
+   margin: 0;
+   accent-color: var(--primario);
+}
+
+form fieldset fieldset input[type="radio"]:disabled+label {
+   text-decoration: line-through;
+   color: var(--texto-suave);
+   cursor: not-allowed;
+}
+
+form fieldset fieldset>p[id^="ayuda"] {
+   grid-column: 1 / -1;
+}
+
+@media (width >=48em) {
+   form fieldset fieldset {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: var(--e4);
+   }
+
+   form fieldset fieldset>div {
+      display: flex;
+      align-items: center;
+      gap: var(--e1);
+   }
+
+   form fieldset fieldset>p[id^="ayuda"] {
+      flex-basis: 100%;
+   }
+}
+
+/* ---------------------------------------------------------------------
+   5. Casillas de las condiciones
+      La casilla y su etiqueta, lado a lado aunque el texto ocupe varias
+      líneas.
+   --------------------------------------------------------------------- */
+form>fieldset>div:has(input[type="checkbox"]) {
+   display: flex;
+   flex-direction: row;
+   align-items: flex-start;
+   gap: var(--e2);
+}
+
+form input[type="checkbox"] {
+   width: 1.5rem;
+   height: 1.5rem;
+   flex-shrink: 0;
+   margin: 0.1rem 0 0;
+   accent-color: var(--primario);
+}
+
+/* ---------------------------------------------------------------------
+   6. Estados
+      :user-invalid solo se activa después de que el usuario toca el
+      campo o intenta enviar: no marca en rojo un formulario recién
+      abierto. El borde más grueso no depende solo del color.
+   --------------------------------------------------------------------- */
+form input:user-invalid,
+form textarea:user-invalid {
+   border: 2px solid var(--error);
+}
+
+/* ---------------------------------------------------------------------
+   7. Botones
+   --------------------------------------------------------------------- */
+form button {
+   min-height: 44px;
+   padding: var(--e2) var(--e4);
+   font: inherit;
+   font-weight: 700;
+   border-radius: var(--radio-suave);
+   cursor: pointer;
+}
+
+form button[type="submit"] {
+   background-color: var(--primario);
+   color: var(--superficie);
+   border: 2px solid var(--primario);
+   justify-self: start;
+}
+
+form button[type="reset"] {
+   background-color: transparent;
+   color: var(--primario);
+   border: 2px solid var(--primario);
+   justify-self: start;
+}
